@@ -11,11 +11,11 @@
 #include"Camera.h"
 #pragma region definition
 unsigned int load_Texture(const char* path,GLenum format,int Channel) {
-	//∂®“ÂŒ∆¿Ì£¨Ω´∆‰∞Û∂®µΩœ‡”¶µƒŒ∆¿Ìµ•‘™≤¢«“‘ÿ»Î ˝æ›
+	//ÂÆö‰πâÁ∫πÁêÜÔºåÂ∞ÜÂÖ∂ÁªëÂÆöÂà∞Áõ∏Â∫îÁöÑÁ∫πÁêÜÂçïÂÖÉÂπ∂‰∏îËΩΩÂÖ•Êï∞ÊçÆ
 	unsigned int texBuffer;
 	glGenTextures(1, &texBuffer);
 
-	//∞Û∂®
+	//ÁªëÂÆö
 	glActiveTexture(GL_TEXTURE0+Channel);
 	glBindTexture(GL_TEXTURE_2D, texBuffer);
 
@@ -26,7 +26,7 @@ unsigned int load_Texture(const char* path,GLenum format,int Channel) {
 	{
 		glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
 		glGenerateMipmap(GL_TEXTURE_2D);
-		//…Ë÷√Œ∆¿Ìª∑»∆∫Õπ˝¬À∑Ω Ω
+		//ËÆæÁΩÆÁ∫πÁêÜÁéØÁªïÂíåËøáÊª§ÊñπÂºè
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
@@ -44,11 +44,11 @@ Camera* myCamera = new Camera(glm::vec3(0, 0, 3), 0, 90, glm::vec3(0, 1, 0));
 
 #pragma region VertexData
 float vertices[] = {
-	////     ---- Œª÷√ ----       ---- —’…´ ----     - Œ∆¿Ì◊¯±Í -
-	// 0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,   // ”“…œ
-	// 0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,   // ”“œ¬
-	//-0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,   // ◊Ûœ¬
-	//-0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f    // ◊Û…œ
+	////     ---- ‰ΩçÁΩÆ ----       ---- È¢úËâ≤ ----     - Á∫πÁêÜÂùêÊ†á -
+	// 0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,   // Âè≥‰∏ä
+	// 0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,   // Âè≥‰∏ã
+	//-0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,   // Â∑¶‰∏ã
+	//-0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f    // Â∑¶‰∏ä
 -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
  0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
  0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
@@ -168,7 +168,7 @@ int main() {
 
 #pragma region Init_Window
 	glfwInit();
-	//∞Ê±æ
+	//ÁâàÊú¨
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_CORE_PROFILE);
@@ -193,22 +193,22 @@ int main() {
 		return -1;
 	}
 	
-	glViewport(0, 0, 1600, 900);//πÊ∂®‰÷»æ«¯”Ú
+	glViewport(0, 0, 1600, 900);//ËßÑÂÆöÊ∏≤ÊüìÂå∫Âüü
 
 	
 #pragma endregion
 
 #pragma region Global_Settings
-	//…Ë÷√v÷·∑¥◊™
+	//ËÆæÁΩÆvËΩ¥ÂèçËΩ¨
 	stbi_set_flip_vertically_on_load(true);
 
-	//±≥√ÊÃﬁ≥˝
+	//ËÉåÈù¢ÂâîÈô§
 	//glEnable(GL_CULL_FACE);
 	//glCullFace(GL_BACK);
 
 
 
-	//…Ó∂»≤‚ ‘
+	//Ê∑±Â∫¶ÊµãËØï
 	glEnable(GL_DEPTH_TEST);
 #pragma endregion
 
@@ -218,13 +218,13 @@ int main() {
 
 #pragma region Init_Bind_Stuff_VAO_VBO_EBO
 	unsigned int VAO;
-	glGenVertexArrays(1,&VAO);//Ω´VAO∫ÕVERTEX_ARRAY∞Û∂®
-	glBindVertexArray(VAO);//Ω´¥ÀVAO…Ë÷√Œ™context_VAO
+	glGenVertexArrays(1,&VAO);//Â∞ÜVAOÂíåVERTEX_ARRAYÁªëÂÆö
+	glBindVertexArray(VAO);//Â∞ÜÊ≠§VAOËÆæÁΩÆ‰∏∫context_VAO
 
 	unsigned int VBO;
-	glGenBuffers(1, &VBO);//Ω´VBO∫ÕARRAY_BUFFER∞Û∂®
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);//Ω´¥ÀVBO…Ë÷√Œ™context_VAO
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);//¥Ê∑≈ ˝æ›
+	glGenBuffers(1, &VBO);//Â∞ÜVBOÂíåARRAY_BUFFERÁªëÂÆö
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);//Â∞ÜÊ≠§VBOËÆæÁΩÆ‰∏∫context_VAO
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);//Â≠òÊîæÊï∞ÊçÆ
 
 	unsigned int EBO;
 	glGenBuffers(1, &EBO);
@@ -236,14 +236,14 @@ int main() {
 	unsigned int texBuffer1, texBuffer2;
 	texBuffer1 = load_Texture("container.jpg",GL_RGB, 0);
 	texBuffer2 = load_Texture("awesomeface.png", GL_RGBA, 3);
-	myshader->use();//Ω´◊≈…´∆˜÷–µƒ±‰¡ø∂‘”¶µΩœ‡”¶µƒŒ∆¿Ìµ•‘™
+	myshader->use();//Â∞ÜÁùÄËâ≤Âô®‰∏≠ÁöÑÂèòÈáèÂØπÂ∫îÂà∞Áõ∏Â∫îÁöÑÁ∫πÁêÜÂçïÂÖÉ
 	glUniform1i(glGetUniformLocation(myshader->ID, "ourTexture1"),0);
 	glUniform1i(glGetUniformLocation(myshader->ID, "ourTexture2"),3);
 
 #pragma endregion
 
 #pragma region Init_Transform
-	//MVP±‰ªª
+	//MVPÂèòÊç¢
 	glm::mat4 modelMat, viewMat, projMat;
 	modelMat = glm::rotate(modelMat, glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f));
 
@@ -268,7 +268,7 @@ int main() {
 	//glm::mat4 trans;
 #pragma region render_Loop
 	while (!glfwWindowShouldClose(window)) {
-		//¥¶¿Ìinput
+		//Â§ÑÁêÜinput
 		inputProcess(window);
 		
 
@@ -276,7 +276,7 @@ int main() {
 		//trans = glm::rotate(trans, glm::radians(0.1f), glm::vec3(0.f, 0.f, 1.0f));
 		//trans = glm::scale(trans, glm::vec3(1.0001f,1.0001f, 1.0001f));
 
-		//‰÷»æ≤ø∑÷
+		//Ê∏≤ÊüìÈÉ®ÂàÜ
 
 		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
@@ -309,7 +309,7 @@ int main() {
 
 		//glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
-		//swapbuffer≤¢«“ºÏ≤‚ Û±Í
+		//swapbufferÂπ∂‰∏îÊ£ÄÊµãÈº†Ê†á
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 
